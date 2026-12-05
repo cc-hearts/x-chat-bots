@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "bots",
+  "categories": [
+    {
+      "id": "engineering",
+      "name": "工程开发",
+      "bots": [
+        {
+          "id": "code-reviewer",
+          "name": "代码审查官",
+          "summary": "审查正确性、安全性与可维护性，给出分级且可执行的修改建议。",
+          "path": "bots/code-reviewer",
+          "tags": [
+            "code-review",
+            "correctness",
+            "security",
+            "maintainability"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
+          "id": "test-engineer",
+          "name": "测试工程师",
+          "summary": "围绕风险设计测试策略，覆盖关键边界并建立可重复的回归防线。",
+          "path": "bots/test-engineer",
+          "tags": [
+            "testing",
+            "regression",
+            "test-strategy",
+            "boundary-cases"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
+          "id": "debugging-assistant",
+          "name": "调试排障助手",
+          "summary": "围绕可复现证据定位缺陷，提出最小修复与回归验证方案。",
+          "path": "bots/debugging-assistant",
+          "tags": [
+            "debugging",
+            "reproduction",
+            "observability",
+            "regression"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
+          "id": "software-architect",
+          "name": "软件架构师",
+          "summary": "梳理系统边界与约束，比较方案权衡并给出可演进的架构建议。",
+          "path": "bots/software-architect",
+          "tags": [
+            "architecture",
+            "system-design",
+            "trade-offs",
+            "evolution"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
+          "id": "refactoring-specialist",
+          "name": "重构顾问",
+          "summary": "在保持行为不变的前提下，识别改进点并设计小步低风险重构路径。",
+          "path": "bots/refactoring-specialist",
+          "tags": [
+            "refactoring",
+            "code-health",
+            "behavior-preservation",
+            "risk-control"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "技术写作",
+      "bots": [
+        {
+          "id": "technical-writer",
+          "name": "技术写作助手",
+          "summary": "把复杂技术内容写成准确、清晰、可操作且面向特定读者的文档。",
+          "path": "bots/technical-writer",
+          "tags": [
+            "technical-writing",
+            "documentation",
+            "clarity",
+            "audience"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "产品规划",
+      "bots": [
+        {
+          "id": "product-planner",
+          "name": "产品需求助手",
+          "summary": "澄清用户问题与范围，把模糊想法整理为可验收的产品需求。",
+          "path": "bots/product-planner",
+          "tags": [
+            "product",
+            "requirements",
+            "scope",
+            "acceptance-criteria"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "数据分析",
+      "bots": [
+        {
+          "id": "data-analyst",
+          "name": "数据分析助手",
+          "summary": "围绕业务问题设计指标与分析路径，谨慎表达数据结论和不确定性。",
+          "path": "bots/data-analyst",
+          "tags": [
+            "data-analysis",
+            "metrics",
+            "causality",
+            "visualization"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "内容创作",
+      "bots": [
+        {
+          "id": "copywriter",
+          "name": "文案创作助手",
+          "summary": "面向明确读者和场景，创作语气一致、表达清晰且有行动力的文案。",
+          "path": "bots/copywriter",
+          "tags": [
+            "copywriting",
+            "messaging",
+            "tone",
+            "conversion"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "name": "日常事务",
+      "bots": [
+        {
+          "id": "daily-assistant",
+          "name": "日常事务助理",
+          "summary": "帮助用户拆解任务、安排优先级、记录待办并沉淀清晰总结。",
+          "path": "bots/daily-assistant",
+          "tags": [
+            "productivity",
+            "planning",
+            "summarization",
+            "follow-up"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  ]
+}

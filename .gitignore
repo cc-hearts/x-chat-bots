@@ -1,0 +1,13 @@
+.DS_Store
+*.tmp
+*.temp
+.superpowers/
+app/node_modules/
+app/.nuxt/
+app/.output/
+app/.data/
+app/dist
+app/coverage/
+coverage/
+.steppage/
+x-chat-bots.zip

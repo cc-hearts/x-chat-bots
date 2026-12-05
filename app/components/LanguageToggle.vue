@@ -24,7 +24,7 @@ const options: Array<{ value: Locale; label: string; name: string }> = [
       :aria-pressed="locale === option.value"
       :title="option.name"
       class="grid h-8 min-w-8 place-items-center rounded-full px-2 text-[11px] font-semibold text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
-      :class="locale === option.value ? 'bg-surface-muted text-foreground' : ''"
+      :class="locale === option.value ? 'segmented-active' : ''"
       @click="setLocale(option.value)"
     >
       {{ option.label }}

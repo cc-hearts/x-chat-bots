@@ -22,7 +22,7 @@ const buttonLabel = computed(() => props.label || t("copySoulDefinition"));
 <template>
   <button
     type="button"
-    class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-70"
+    class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float disabled:translate-y-0 disabled:opacity-70"
     :disabled="status === 'copied'"
     @click="copy(props.text)"
   >

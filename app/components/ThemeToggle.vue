@@ -27,7 +27,7 @@ const options = [
       :aria-pressed="colorMode.preference === option.value"
       :title="t(option.labelKey)"
       class="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
-      :class="colorMode.preference === option.value ? 'bg-surface-muted text-foreground' : ''"
+      :class="colorMode.preference === option.value ? 'segmented-active' : ''"
       @click="colorMode.preference = option.value"
     >
       <component :is="option.icon" class="h-4 w-4" aria-hidden="true" />

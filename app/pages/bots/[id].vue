@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, FileText } from "lucide-vue-next";
+import { ArrowLeft, FileText, Info } from "lucide-vue-next";
 import { computed } from "vue";
 import { useBotCatalog } from "../../composables/useBotCatalog";
 import { useLocale } from "../../composables/useLocale";
@@ -31,65 +31,81 @@ useSeoMeta({
 
 <template>
   <div class="min-h-screen">
-    <header class="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
-      <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
-        <NuxtLink to="/" class="inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm text-muted hover:bg-surface-muted hover:text-foreground">
+    <header class="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <div class="app-container flex h-[72px] items-center gap-3">
+        <NuxtLink to="/" class="inline-flex min-h-10 items-center gap-2 rounded-full px-2 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground">
           <ArrowLeft class="h-4 w-4" aria-hidden="true" />
           {{ t("back") }}
         </NuxtLink>
-        <span class="ml-auto text-xs text-muted">X-Chat Bots</span>
+        <span class="ml-auto hidden text-xs font-semibold tracking-tight sm:block">X-Chat Bots</span>
         <LanguageToggle />
         <ThemeToggle />
       </div>
     </header>
 
-    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-      <section class="rounded-3xl border border-border bg-surface p-6 sm:p-8">
-        <div class="flex flex-wrap items-start gap-4">
-          <span class="grid h-14 w-14 flex-none place-items-center rounded-2xl text-xl font-bold" :class="categoryTheme[bot.category].avatar">
-            {{ displayName.slice(0, 1) }}
-          </span>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ displayName }}</h1>
-              <span class="rounded-full px-2.5 py-1 text-[11px] font-medium" :class="categoryTheme[bot.category].badge">
+    <main class="app-container py-8 lg:py-12">
+      <div class="grid items-start gap-6 lg:grid-cols-[350px_minmax(0,1fr)]">
+        <aside class="space-y-4 lg:sticky lg:top-24">
+          <section class="surface-card p-6 shadow-card sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <span class="grid h-14 w-14 place-items-center rounded-2xl text-xl font-bold ring-1 ring-inset ring-black/5" :class="categoryTheme[bot.category].avatar">
+                {{ displayName.slice(0, 1) }}
+              </span>
+              <span class="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]" :class="categoryTheme[bot.category].badge">
                 {{ displayCategory }}
               </span>
             </div>
-            <p class="mt-3 text-sm leading-7 text-muted sm:text-base">{{ displaySummary }}</p>
-          </div>
-          <CopyButton :text="displaySoul" :label="t('copySoulDefinition')" />
-        </div>
 
-        <dl class="mt-6 grid gap-3 border-t border-border pt-5 text-xs sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <dt class="text-muted">{{ t("botId") }}</dt>
-            <dd class="mt-1 font-mono text-foreground">{{ bot.id }}</dd>
-          </div>
-          <div>
-            <dt class="text-muted">{{ t("languageLabel") }}</dt>
-            <dd class="mt-1 font-mono text-foreground">{{ bot.language }}</dd>
-          </div>
-          <div>
-            <dt class="text-muted">{{ t("version") }}</dt>
-            <dd class="mt-1 font-mono text-foreground">{{ bot.version }}</dd>
-          </div>
-          <div>
-            <dt class="text-muted">{{ t("tags") }}</dt>
-            <dd class="mt-1 font-mono text-foreground">{{ bot.tags.join(", ") }}</dd>
-          </div>
-        </dl>
-      </section>
+            <h1 class="display-title mt-6 text-4xl font-semibold leading-tight sm:text-5xl">{{ displayName }}</h1>
+            <p class="mt-4 text-sm leading-7 text-muted">{{ displaySummary }}</p>
 
-      <section class="mt-6" aria-labelledby="soul-title">
-        <div class="mb-3 flex items-center gap-2">
-          <FileText class="h-4 w-4 text-accent" aria-hidden="true" />
-          <h2 id="soul-title" class="text-sm font-semibold">{{ t("soulDefinition") }}</h2>
-        </div>
-        <pre class="whitespace-pre-wrap break-words rounded-3xl border border-border bg-surface p-5 font-mono text-xs leading-6 text-foreground sm:p-6 sm:text-sm">{{ displaySoul }}</pre>
-      </section>
+            <div class="mt-6 [&>button]:w-full">
+              <CopyButton :text="displaySoul" :label="t('copySoulDefinition')" />
+            </div>
 
-      <p class="mt-4 text-xs text-muted">{{ t("copyHint") }}</p>
+            <div class="mt-6 flex flex-wrap gap-1.5">
+              <span v-for="tag in bot.tags" :key="tag" class="rounded-full bg-surface-muted px-2.5 py-1 font-mono text-[10px] text-muted">
+                {{ tag }}
+              </span>
+            </div>
+
+            <dl class="mt-7 grid grid-cols-2 gap-4 border-t border-border pt-5 text-xs">
+              <div>
+                <dt class="text-muted">{{ t("botId") }}</dt>
+                <dd class="mt-1 break-all font-mono text-foreground">{{ bot.id }}</dd>
+              </div>
+              <div>
+                <dt class="text-muted">{{ t("languageLabel") }}</dt>
+                <dd class="mt-1 font-mono text-foreground">zh-CN / en</dd>
+              </div>
+              <div>
+                <dt class="text-muted">{{ t("version") }}</dt>
+                <dd class="mt-1 font-mono text-foreground">{{ bot.version }}</dd>
+              </div>
+              <div>
+                <dt class="text-muted">{{ t("tags") }}</dt>
+                <dd class="mt-1 font-mono text-foreground">{{ bot.tags.length }}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="flex gap-3 rounded-3xl border border-border bg-surface-muted/60 p-5 text-xs leading-6 text-muted">
+            <Info class="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />
+            <p>{{ t("copyHint") }}</p>
+          </div>
+        </aside>
+
+        <section class="surface-card overflow-hidden shadow-card" aria-labelledby="soul-title">
+          <header class="flex items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-7">
+            <div class="flex items-center gap-2">
+              <FileText class="h-4 w-4 text-accent" aria-hidden="true" />
+              <h2 id="soul-title" class="text-sm font-semibold">{{ t("soulDefinition") }}</h2>
+            </div>
+            <span class="rounded-full bg-surface-muted px-2.5 py-1 font-mono text-[10px] text-muted">Markdown</span>
+          </header>
+          <pre class="max-h-[calc(100vh-220px)] min-h-96 overflow-auto whitespace-pre-wrap break-words bg-surface p-5 font-mono text-xs leading-7 text-foreground sm:p-8 sm:text-[13px]">{{ displaySoul }}</pre>
+        </section>
+      </div>
     </main>
   </div>
 </template>

@@ -54,7 +54,7 @@ export const messages = {
     dark: "Dark",
     system: "System",
     heroEyebrow: "SOUL DIRECTORY",
-    heroTitleLead: "The right role",
+    heroTitleLead: "The right role ",
     heroTitleAccent: "for every task.",
     heroDescription: "Browse, filter, and copy SOUL personas you can use directly in X-Chat. Every role is maintained as a single JSON file and statically generated.",
     statBots: (params) => `${params?.n ?? 0} roles`,

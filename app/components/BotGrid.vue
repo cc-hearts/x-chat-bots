@@ -2,6 +2,7 @@
 import { SearchX } from "lucide-vue-next";
 import type { Bot } from "../types/bot";
 import BotCard from "./BotCard.vue";
+import { useLocale } from "../composables/useLocale";
 
 defineProps<{
   bots: Bot[];
@@ -10,6 +11,8 @@ defineProps<{
 const emit = defineEmits<{
   clear: [];
 }>();
+
+const { t } = useLocale();
 </script>
 
 <template>
@@ -24,14 +27,14 @@ const emit = defineEmits<{
     <span class="grid h-12 w-12 place-items-center rounded-2xl bg-surface-muted text-muted">
       <SearchX class="h-5 w-5" aria-hidden="true" />
     </span>
-    <h2 class="mt-4 text-base font-semibold">没有找到匹配的 Bot</h2>
-    <p class="mt-1 max-w-sm text-sm text-muted">试试更短的关键词，或清除分类与标签筛选。</p>
+    <h2 class="mt-4 text-base font-semibold">{{ t("emptyTitle") }}</h2>
+    <p class="mt-1 max-w-sm text-sm text-muted">{{ t("emptyDescription") }}</p>
     <button
       type="button"
       class="mt-5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
       @click="emit('clear')"
     >
-      清除筛选
+      {{ t("clearFilters") }}
     </button>
   </div>
 </template>

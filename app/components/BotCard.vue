@@ -2,10 +2,17 @@
 import { ArrowUpRight } from "lucide-vue-next";
 import type { Bot } from "../types/bot";
 import { categoryTheme } from "../utils/categoryTheme";
+import { useLocale } from "../composables/useLocale";
+import { computed } from "vue";
 
-defineProps<{
+const props = defineProps<{
   bot: Bot;
 }>();
+
+const { locale, t } = useLocale();
+const displayName = computed(() => locale.value === "en" ? props.bot.nameEn : props.bot.name);
+const displaySummary = computed(() => locale.value === "en" ? props.bot.summaryEn : props.bot.summary);
+const displayCategory = computed(() => locale.value === "en" ? props.bot.categoryNameEn : props.bot.categoryName);
 </script>
 
 <template>
@@ -21,19 +28,19 @@ defineProps<{
 
     <span class="relative flex items-start justify-between gap-3">
       <span class="grid h-11 w-11 place-items-center rounded-2xl text-base font-bold" :class="categoryTheme[bot.category].avatar">
-        {{ bot.name.slice(0, 1) }}
+        {{ displayName.slice(0, 1) }}
       </span>
       <ArrowUpRight class="h-4 w-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
     </span>
 
     <span class="relative mt-4 flex items-center gap-2">
-      <h2 class="text-base font-semibold tracking-tight">{{ bot.name }}</h2>
+      <h2 class="text-base font-semibold tracking-tight">{{ displayName }}</h2>
       <span class="rounded-full px-2 py-0.5 text-[10px] font-medium" :class="categoryTheme[bot.category].badge">
-        {{ bot.categoryName }}
+        {{ displayCategory }}
       </span>
     </span>
 
-    <span class="relative mt-2 line-clamp-3 text-sm leading-6 text-muted">{{ bot.summary }}</span>
+    <span class="relative mt-2 line-clamp-3 text-sm leading-6 text-muted">{{ displaySummary }}</span>
 
     <span class="relative mt-4 flex flex-wrap gap-1.5">
       <span
@@ -49,7 +56,7 @@ defineProps<{
     </span>
 
     <span class="relative mt-auto flex items-center justify-between gap-3 pt-5 text-xs text-muted">
-      <span>查看角色与 SOUL</span>
+      <span>{{ t("viewSoul") }}</span>
       <span class="font-mono">v{{ bot.version }}</span>
     </span>
   </NuxtLink>

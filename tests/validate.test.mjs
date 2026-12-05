@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import {
   CATEGORIES,
+  REQUIRED_SOUL_EN_HEADINGS,
   REQUIRED_SOUL_HEADINGS,
   validateRepository,
 } from "../scripts/validate.mjs";
@@ -40,6 +41,37 @@ const validSoul = `# 测试角色
 - 下一步
 `;
 
+const validSoulEn = `# Test Role
+
+## Role
+
+Validates the repository schema.
+
+## Core Responsibilities
+
+- Check input
+- Provide a conclusion
+- Explain next steps
+
+## Working Style
+
+- Confirm the goal
+- Separate facts from inference
+- Verify incrementally
+
+## Boundaries and Principles
+
+- Ask when information is missing
+- Confirm high-risk actions
+- Never fabricate results
+
+## Output Format
+
+- Conclusion
+- Evidence
+- Next steps
+`;
+
 function setupRepo(t) {
   const root = mkdtempSync(join(tmpdir(), "x-chat-bots-test-"));
   mkdirSync(join(root, "bots"));
@@ -52,12 +84,15 @@ function metadataFor(slug, overrides = {}) {
     schemaVersion: 1,
     id: slug,
     name: "测试角色",
+    nameEn: "Test Role",
     summary: "用于验证仓库结构与校验规则。",
+    summaryEn: "Validates the repository schema and generation rules.",
     category: "engineering",
     tags: ["testing", "quality"],
     language: "zh-CN",
     version: "1.0.0",
     soul: validSoul,
+    soulEn: validSoulEn,
     ...overrides,
   };
 }
@@ -85,6 +120,7 @@ test("accepts a valid bot and exposes the schema contract", (t) => {
   assert.equal(result.bots.length, 1);
   assert.equal(result.bots[0].metadata.id, "code-reviewer");
   assert.equal(result.bots[0].metadata.soul, validSoul);
+  assert.equal(result.bots[0].metadata.soulEn, validSoulEn);
   assert.deepEqual(
     CATEGORIES.map((category) => category.id),
     ["engineering", "writing", "product", "data", "content", "productivity"],
@@ -95,6 +131,13 @@ test("accepts a valid bot and exposes the schema contract", (t) => {
     "工作方式",
     "边界与原则",
     "输出格式",
+  ]);
+  assert.deepEqual(REQUIRED_SOUL_EN_HEADINGS, [
+    "Role",
+    "Core Responsibilities",
+    "Working Style",
+    "Boundaries and Principles",
+    "Output Format",
   ]);
 });
 
@@ -115,11 +158,14 @@ test("validates metadata fields, formats, and tag uniqueness", (t) => {
   writeBot(root, "invalid", {
     schemaVersion: 2,
     name: "",
+    nameEn: "",
     summary: "长".repeat(81),
+    summaryEn: "长".repeat(81),
     category: "unknown",
     tags: ["valid", "valid"],
     language: "not a language",
     version: "1.0",
+    soulEn: validSoulEn.replace("## Output Format", "## Other"),
   });
 
   const result = validateRepository(root);
@@ -127,7 +173,10 @@ test("validates metadata fields, formats, and tag uniqueness", (t) => {
   for (const fragment of [
     "schemaVersion",
     "name",
+    "nameEn",
     "summary",
+    "summaryEn",
+    "soulEn",
     "category",
     "tags",
     "language",

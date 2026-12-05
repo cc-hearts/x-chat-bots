@@ -42,6 +42,13 @@ describe("bot filters", () => {
     ]);
   });
 
+  it("searches English names, summaries, and category names", () => {
+    const bots = [reviewerBot, writerBot];
+
+    expect(filterBots(bots, { query: "Code Reviewer", category: "all", tags: [] })).toEqual([reviewerBot]);
+    expect(filterBots(bots, { query: "Technical Writing", category: "all", tags: [] })).toEqual([writerBot]);
+  });
+
   it("compares tag sets independent of order", () => {
     expect(
       sameBotFilters(

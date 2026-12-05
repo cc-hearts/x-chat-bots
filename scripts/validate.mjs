@@ -3,12 +3,12 @@ import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const CATEGORIES = Object.freeze([
-  { id: "engineering", name: "工程开发" },
-  { id: "writing", name: "技术写作" },
-  { id: "product", name: "产品规划" },
-  { id: "data", name: "数据分析" },
-  { id: "content", name: "内容创作" },
-  { id: "productivity", name: "日常事务" },
+  { id: "engineering", name: "工程开发", nameEn: "Engineering" },
+  { id: "writing", name: "技术写作", nameEn: "Technical Writing" },
+  { id: "product", name: "产品规划", nameEn: "Product Planning" },
+  { id: "data", name: "数据分析", nameEn: "Data Analysis" },
+  { id: "content", name: "内容创作", nameEn: "Content Creation" },
+  { id: "productivity", name: "日常事务", nameEn: "Productivity" },
 ]);
 
 export const REQUIRED_SOUL_HEADINGS = Object.freeze([
@@ -17,6 +17,14 @@ export const REQUIRED_SOUL_HEADINGS = Object.freeze([
   "工作方式",
   "边界与原则",
   "输出格式",
+]);
+
+export const REQUIRED_SOUL_EN_HEADINGS = Object.freeze([
+  "Role",
+  "Core Responsibilities",
+  "Working Style",
+  "Boundaries and Principles",
+  "Output Format",
 ]);
 
 const CATEGORY_IDS = new Set(CATEGORIES.map((category) => category.id));
@@ -91,10 +99,20 @@ function validateMetadata(metadata, entryName, rootDir, metadataPath, errors) {
     addError(errors, rootDir, metadataPath, "name 必须是非空字符串");
   }
 
+  if (!isNonEmptyString(metadata.nameEn)) {
+    addError(errors, rootDir, metadataPath, "nameEn 必须是非空字符串");
+  }
+
   if (!isNonEmptyString(metadata.summary)) {
     addError(errors, rootDir, metadataPath, "summary 必须是非空字符串");
   } else if ([...metadata.summary].length > 80) {
     addError(errors, rootDir, metadataPath, "summary 不能超过 80 个字符");
+  }
+
+  if (!isNonEmptyString(metadata.summaryEn)) {
+    addError(errors, rootDir, metadataPath, "summaryEn 必须是非空字符串");
+  } else if ([...metadata.summaryEn].length > 80) {
+    addError(errors, rootDir, metadataPath, "summaryEn 不能超过 80 个字符");
   }
 
   if (!CATEGORY_IDS.has(metadata.category)) {
@@ -129,23 +147,24 @@ function validateMetadata(metadata, entryName, rootDir, metadataPath, errors) {
     addError(errors, rootDir, metadataPath, "version 必须符合 SemVer");
   }
 
-  validateSoulContent(metadata.soul, rootDir, metadataPath, errors);
+  validateSoulContent(metadata.soul, "soul", REQUIRED_SOUL_HEADINGS, rootDir, metadataPath, errors);
+  validateSoulContent(metadata.soulEn, "soulEn", REQUIRED_SOUL_EN_HEADINGS, rootDir, metadataPath, errors);
 }
 
-function validateSoulContent(soul, rootDir, metadataPath, errors) {
+function validateSoulContent(soul, field, headings, rootDir, metadataPath, errors) {
   if (!isNonEmptyString(soul)) {
-    addError(errors, rootDir, metadataPath, "soul 必须是非空字符串");
+    addError(errors, rootDir, metadataPath, `${field} 必须是非空字符串`);
     return;
   }
 
   if (/^(?:\uFEFF)?---\r?\n/.test(soul)) {
-    addError(errors, rootDir, metadataPath, "soul 不能包含 frontmatter");
+    addError(errors, rootDir, metadataPath, `${field} 不能包含 frontmatter`);
   }
 
-  for (const heading of REQUIRED_SOUL_HEADINGS) {
+  for (const heading of headings) {
     const pattern = new RegExp(`^##[ \\t]+${heading}[ \\t]*\\r?$`, "m");
     if (!pattern.test(soul)) {
-      addError(errors, rootDir, metadataPath, `soul 缺少必需章节：## ${heading}`);
+      addError(errors, rootDir, metadataPath, `${field} 缺少必需章节：## ${heading}`);
     }
   }
 }

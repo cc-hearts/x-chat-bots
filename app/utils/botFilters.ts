@@ -57,7 +57,15 @@ export function filterBots(bots: Bot[], state: BotFilterState): Bot[] {
 
     if (!query) return true;
 
-    return [bot.name, bot.summary, bot.categoryName, ...bot.tags]
+    return [
+      bot.name,
+      bot.nameEn,
+      bot.summary,
+      bot.summaryEn,
+      bot.categoryName,
+      bot.categoryNameEn,
+      ...bot.tags,
+    ]
       .join(" ")
       .toLocaleLowerCase()
       .includes(query);

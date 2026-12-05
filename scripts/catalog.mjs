@@ -57,12 +57,15 @@ export function buildCatalog(rootDir) {
   const categories = CATEGORIES.map((category) => ({
     id: category.id,
     name: category.name,
+    nameEn: category.nameEn,
     bots: result.bots
       .filter((bot) => bot.metadata.category === category.id)
       .map((bot) => ({
         id: bot.metadata.id,
         name: bot.metadata.name,
+        nameEn: bot.metadata.nameEn,
         summary: bot.metadata.summary,
+        summaryEn: bot.metadata.summaryEn,
         path: `bots/${bot.dirName}`,
         tags: [...bot.metadata.tags],
         language: bot.metadata.language,
@@ -74,19 +77,24 @@ export function buildCatalog(rootDir) {
   const appCategories = CATEGORIES.map((category) => ({
     id: category.id,
     name: category.name,
+    nameEn: category.nameEn,
     bots: result.bots
       .filter((bot) => bot.metadata.category === category.id)
       .map((bot) => ({
         id: bot.metadata.id,
         name: bot.metadata.name,
+        nameEn: bot.metadata.nameEn,
         summary: bot.metadata.summary,
+        summaryEn: bot.metadata.summaryEn,
         category: category.id,
         categoryName: category.name,
+        categoryNameEn: category.nameEn,
         path: `bots/${bot.dirName}`,
         tags: [...bot.metadata.tags],
         language: bot.metadata.language,
         version: bot.metadata.version,
         soul: bot.metadata.soul,
+        soulEn: bot.metadata.soulEn,
       }))
       .sort((a, b) => compareText(a.name, b.name) || compareText(a.id, b.id)),
   })).filter((category) => category.bots.length > 0);

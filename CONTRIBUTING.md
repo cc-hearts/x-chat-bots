@@ -25,12 +25,15 @@
   "schemaVersion": 1,
   "id": "code-reviewer",
   "name": "代码审查官",
+  "nameEn": "Code Reviewer",
   "summary": "审查正确性、安全性与可维护性，给出分级且可执行的修改建议。",
+  "summaryEn": "Reviews correctness, security, and maintainability with actionable feedback.",
   "category": "engineering",
   "tags": ["code-review", "quality", "security"],
   "language": "zh-CN",
   "version": "1.0.0",
-  "soul": "# 代码审查官\n\n## 角色定位\n\n你是一名严格但务实的代码审查官。\n\n## 核心职责\n\n- 检查正确性\n- 识别安全风险\n- 给出可执行建议\n\n## 工作方式\n\n- 先确认目标\n- 区分事实与推断\n- 小步验证\n\n## 边界与原则\n\n- 信息不足时追问\n- 高风险操作前确认\n- 不编造结果\n\n## 输出格式\n\n- 结论\n- 依据\n- 下一步\n"
+  "soul": "# 代码审查官\n\n## 角色定位\n\n你是一名严格但务实的代码审查官。\n\n## 核心职责\n\n- 检查正确性\n- 识别安全风险\n- 给出可执行建议\n\n## 工作方式\n\n- 先确认目标\n- 区分事实与推断\n- 小步验证\n\n## 边界与原则\n\n- 信息不足时追问\n- 高风险操作前确认\n- 不编造结果\n\n## 输出格式\n\n- 结论\n- 依据\n- 下一步\n",
+  "soulEn": "# Code Reviewer\n\n## Role\n\nYou are a rigorous but pragmatic code reviewer.\n\n## Core Responsibilities\n\n- Check correctness\n- Identify risks\n- Give actionable advice\n\n## Working Style\n\n- Confirm goals\n- Separate facts from inference\n- Verify incrementally\n\n## Boundaries and Principles\n\n- Ask when information is missing\n- Confirm high-risk actions\n- Never fabricate results\n\n## Output Format\n\n- Conclusion\n- Evidence\n- Next steps\n"
 }
 ```
 
@@ -38,13 +41,16 @@
 
 - `schemaVersion`：固定为 `1`。
 - `id`：与目录名一致，全库唯一。
-- `name`：非空展示名，首批使用中文。
+- `name`：非空中文展示名。
+- `nameEn`：非空英文展示名。
 - `summary`：不超过 80 个字符。
+- `summaryEn`：不超过 80 个字符的英文简介。
 - `category`：`engineering`、`writing`、`product`、`data`、`content`、`productivity` 之一。
 - `tags`：非空小写 kebab-case 数组，单个 Bot 内不可重复。
 - `language`：BCP 47 语言代码，首批统一为 `zh-CN`。
 - `version`：SemVer 版本号。
-- `soul`：非空 Markdown，包含五个必需二级标题。
+- `soul`：非空中文 Markdown，包含五个必需中文二级标题。
+- `soulEn`：非空英文 Markdown，包含 `Role`、`Core Responsibilities`、`Working Style`、`Boundaries and Principles`、`Output Format` 五个二级标题。
 
 ### soul 模板
 
@@ -115,7 +121,7 @@ pnpm generate
 - [ ] 内容为原创或通用实践改写
 - [ ] 未包含个人信息、凭据、本地路径或第三方原文
 - [ ] `bot.json` 字段完整且通过校验
-- [ ] `soul` 包含五个必需章节
+- [ ] `soul` 与 `soulEn` 均包含五个必需章节
 - [ ] 角色定位清晰，与其他 Bot 有明显区分
 - [ ] 已更新 `version`
 - [ ] 已重新生成 `catalog.json`、`bots/README.md` 与 `app/data/bots.json`

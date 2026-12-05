@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RotateCcw, Tags } from "lucide-vue-next";
+import { useLocale } from "../composables/useLocale";
 
 defineProps<{
   tags: string[];
@@ -12,14 +13,16 @@ const emit = defineEmits<{
   "toggle-tag": [string];
   clear: [];
 }>();
+
+const { locale, t } = useLocale();
 </script>
 
 <template>
-  <section aria-label="标签筛选" class="rounded-2xl border border-border bg-surface/70 p-4">
+  <section :aria-label="locale === 'en' ? 'Tag filters' : '标签筛选'" class="rounded-2xl border border-border bg-surface/70 p-4">
     <div class="mb-3 flex items-center justify-between gap-3">
       <h2 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
         <Tags class="h-4 w-4" aria-hidden="true" />
-        标签
+        {{ t("tags") }}
       </h2>
       <button
         v-if="hasActiveFilters"
@@ -28,7 +31,7 @@ const emit = defineEmits<{
         @click="emit('clear')"
       >
         <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-        清除
+        {{ t("clear") }}
       </button>
     </div>
 
@@ -46,6 +49,6 @@ const emit = defineEmits<{
       </button>
     </div>
 
-    <p class="mt-4 text-xs text-muted lg:hidden">当前 {{ resultCount }} 个结果</p>
+    <p class="mt-4 text-xs text-muted lg:hidden">{{ t("currentResults", { n: resultCount }) }}</p>
   </section>
 </template>

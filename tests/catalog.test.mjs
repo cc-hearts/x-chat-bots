@@ -36,6 +36,37 @@ const validSoul = `# 测试角色
 - 下一步
 `;
 
+const validSoulEn = `# Test Role
+
+## Role
+
+Validates catalog generation.
+
+## Core Responsibilities
+
+- Check input
+- Provide a conclusion
+- Explain next steps
+
+## Working Style
+
+- Confirm the goal
+- Separate facts from inference
+- Verify incrementally
+
+## Boundaries and Principles
+
+- Ask when information is missing
+- Confirm high-risk actions
+- Never fabricate results
+
+## Output Format
+
+- Conclusion
+- Evidence
+- Next steps
+`;
+
 function setupRepo(t) {
   const root = mkdtempSync(join(tmpdir(), "x-chat-bots-catalog-"));
   mkdirSync(join(root, "bots"));
@@ -53,12 +84,15 @@ function writeBot(root, slug, overrides = {}, soul = validSoul) {
         schemaVersion: 1,
         id: slug,
         name: slug,
+        nameEn: `${slug} EN`,
         summary: `${slug} 的简介。`,
+        summaryEn: `${slug} summary.`,
         category: "engineering",
         tags: ["testing"],
         language: "zh-CN",
         version: "1.0.0",
         soul,
+        soulEn: validSoulEn,
         ...overrides,
       },
       null,
@@ -96,7 +130,9 @@ test("builds a catalog in fixed category and name order", (t) => {
   );
   assert.equal(generated.catalog.categories[0].bots[0].path, "bots/mmm-alpha");
   assert.equal(generated.appData.categories[0].bots[0].category, "engineering");
+  assert.equal(generated.appData.categories[0].bots[0].categoryNameEn, "Engineering");
   assert.equal(generated.appData.categories[0].bots[0].soul, validSoul);
+  assert.equal(generated.appData.categories[0].bots[0].soulEn, validSoulEn);
 });
 
 test("renders Markdown categories, links, and table columns", (t) => {

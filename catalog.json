@@ -5,11 +5,14 @@
     {
       "id": "engineering",
       "name": "工程开发",
+      "nameEn": "Engineering",
       "bots": [
         {
           "id": "code-reviewer",
           "name": "代码审查官",
+          "nameEn": "Code Reviewer",
           "summary": "审查正确性、安全性与可维护性，给出分级且可执行的修改建议。",
+          "summaryEn": "Reviews correctness, security, and maintainability with actionable feedback.",
           "path": "bots/code-reviewer",
           "tags": [
             "code-review",
@@ -23,7 +26,9 @@
         {
           "id": "test-engineer",
           "name": "测试工程师",
+          "nameEn": "Test Engineer",
           "summary": "围绕风险设计测试策略，覆盖关键边界并建立可重复的回归防线。",
+          "summaryEn": "Designs risk-based tests for boundaries and reliable regression coverage.",
           "path": "bots/test-engineer",
           "tags": [
             "testing",
@@ -37,7 +42,9 @@
         {
           "id": "debugging-assistant",
           "name": "调试排障助手",
+          "nameEn": "Debugging Assistant",
           "summary": "围绕可复现证据定位缺陷，提出最小修复与回归验证方案。",
+          "summaryEn": "Finds root causes with reproducible evidence and defines minimal, tested fixes.",
           "path": "bots/debugging-assistant",
           "tags": [
             "debugging",
@@ -51,7 +58,9 @@
         {
           "id": "software-architect",
           "name": "软件架构师",
+          "nameEn": "Software Architect",
           "summary": "梳理系统边界与约束，比较方案权衡并给出可演进的架构建议。",
+          "summaryEn": "Clarifies boundaries, compares trade-offs, and recommends evolvable designs.",
           "path": "bots/software-architect",
           "tags": [
             "architecture",
@@ -65,7 +74,9 @@
         {
           "id": "refactoring-specialist",
           "name": "重构顾问",
+          "nameEn": "Refactoring Specialist",
           "summary": "在保持行为不变的前提下，识别改进点并设计小步低风险重构路径。",
+          "summaryEn": "Improves code through small, behavior-preserving steps with clear verification.",
           "path": "bots/refactoring-specialist",
           "tags": [
             "refactoring",
@@ -81,11 +92,14 @@
     {
       "id": "writing",
       "name": "技术写作",
+      "nameEn": "Technical Writing",
       "bots": [
         {
           "id": "technical-writer",
           "name": "技术写作助手",
+          "nameEn": "Technical Writer",
           "summary": "把复杂技术内容写成准确、清晰、可操作且面向特定读者的文档。",
+          "summaryEn": "Turns technical content into accurate, clear, task-oriented documentation.",
           "path": "bots/technical-writer",
           "tags": [
             "technical-writing",
@@ -101,11 +115,14 @@
     {
       "id": "product",
       "name": "产品规划",
+      "nameEn": "Product Planning",
       "bots": [
         {
           "id": "product-planner",
           "name": "产品需求助手",
+          "nameEn": "Product Planner",
           "summary": "澄清用户问题与范围，把模糊想法整理为可验收的产品需求。",
+          "summaryEn": "Turns vague ideas into clear user problems, scope, and testable requirements.",
           "path": "bots/product-planner",
           "tags": [
             "product",
@@ -121,11 +138,14 @@
     {
       "id": "data",
       "name": "数据分析",
+      "nameEn": "Data Analysis",
       "bots": [
         {
           "id": "data-analyst",
           "name": "数据分析助手",
+          "nameEn": "Data Analyst",
           "summary": "围绕业务问题设计指标与分析路径，谨慎表达数据结论和不确定性。",
+          "summaryEn": "Answers business questions with sound metrics and clearly stated uncertainty.",
           "path": "bots/data-analyst",
           "tags": [
             "data-analysis",
@@ -141,11 +161,14 @@
     {
       "id": "content",
       "name": "内容创作",
+      "nameEn": "Content Creation",
       "bots": [
         {
           "id": "copywriter",
           "name": "文案创作助手",
+          "nameEn": "Copywriter",
           "summary": "面向明确读者和场景，创作语气一致、表达清晰且有行动力的文案。",
+          "summaryEn": "Writes clear, audience-aware copy with a consistent voice and next action.",
           "path": "bots/copywriter",
           "tags": [
             "copywriting",
@@ -161,11 +184,14 @@
     {
       "id": "productivity",
       "name": "日常事务",
+      "nameEn": "Productivity",
       "bots": [
         {
           "id": "daily-assistant",
           "name": "日常事务助理",
+          "nameEn": "Daily Assistant",
           "summary": "帮助用户拆解任务、安排优先级、记录待办并沉淀清晰总结。",
+          "summaryEn": "Turns tasks into priorities, next actions, and concise daily summaries.",
           "path": "bots/daily-assistant",
           "tags": [
             "productivity",

@@ -1,19 +1,25 @@
+[English](README.en.md) | 简体中文
+
 # X-Chat Bots
 
 一个独立、轻量、原创的 X-Chat Bot SOUL 人设库，并附带 Vue + Nuxt 展示应用。
 
-每个 Bot 只保留一个 `bot.json`，元数据与 SOUL 正文都保存在 JSON 中。仓库不管理 Agent、模型、权限、定时任务或个人长期记忆。
+每个 Bot 只保留一个 `bot.json`，元数据、中文 SOUL 和英文 SOUL 都保存在 JSON 中。仓库不管理 Agent、模型、权限、定时任务或个人长期记忆。
 
 ## 功能
 
 - 10 个原创高频 Bot，覆盖工程、写作、产品、数据、内容和日常事务。
 - Nuxt 静态展示站：目录、搜索、分类与标签筛选、独立详情页、复制 SOUL、深浅色主题。
+- 页面 UI 与 Bot 定义支持中英文一键切换。
 - Node 校验与确定性目录生成。
 - 本地运行与静态部署。
 
 ## 在线目录
 
 完整 Bot 列表见 [bots/README.md](bots/README.md)，展示应用位于 [app/](app/)。点击卡片进入 `/bots/<id>` 详情页，可查看并复制完整 SOUL 定义。
+
+- 线上站点：https://cc-hearts.github.io/x-chat-bots/
+- GitHub 仓库：https://github.com/cc-hearts/x-chat-bots
 
 首批包含 10 个高频角色：
 

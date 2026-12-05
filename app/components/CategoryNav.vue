@@ -2,6 +2,7 @@
 import { Layers3 } from "lucide-vue-next";
 import type { BotCategory } from "../types/bot";
 import type { CategoryFilter } from "../utils/botFilters";
+import { useLocale } from "../composables/useLocale";
 
 defineProps<{
   categories: BotCategory[];
@@ -14,10 +15,12 @@ const emit = defineEmits<{
 
 const allCount = (categories: BotCategory[]) =>
   categories.reduce((total, category) => total + category.bots.length, 0);
+
+const { locale, t } = useLocale();
 </script>
 
 <template>
-  <nav aria-label="Bot 分类" class="flex w-full min-w-0 gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+  <nav :aria-label="locale === 'en' ? 'Bot categories' : 'Bot 分类'" class="flex w-full min-w-0 gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
     <button
       type="button"
       :aria-pressed="active === 'all'"
@@ -27,7 +30,7 @@ const allCount = (categories: BotCategory[]) =>
     >
       <span class="flex items-center gap-2">
         <Layers3 class="h-4 w-4" aria-hidden="true" />
-        全部 Bot
+        {{ t('allBots') }}
       </span>
       <span class="text-xs tabular-nums">{{ allCount(categories) }}</span>
     </button>
@@ -41,7 +44,7 @@ const allCount = (categories: BotCategory[]) =>
       :class="active === category.id ? 'border-accent bg-accent/10 text-foreground' : 'border-transparent text-muted hover:bg-surface-muted hover:text-foreground'"
       @click="emit('update:active', category.id)"
     >
-      <span>{{ category.name }}</span>
+      <span>{{ locale === "en" ? category.nameEn : category.name }}</span>
       <span class="text-xs tabular-nums">{{ category.bots.length }}</span>
     </button>
   </nav>

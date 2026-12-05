@@ -7,6 +7,8 @@ describe("useBotCatalog", () => {
 
     expect(bots.value).toHaveLength(10);
     expect(botById("code-reviewer")?.name).toBe("代码审查官");
+    expect(botById("code-reviewer")?.nameEn).toBe("Code Reviewer");
+    expect(botById("code-reviewer")?.soulEn).toContain("## Role");
     expect(botById("missing-bot")).toBeUndefined();
   });
 });

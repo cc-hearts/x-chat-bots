@@ -5,6 +5,7 @@ import AppHeader from "../components/AppHeader.vue";
 import BotFilters from "../components/BotFilters.vue";
 import BotGrid from "../components/BotGrid.vue";
 import CategoryNav from "../components/CategoryNav.vue";
+import BotAvatar from "../components/BotAvatar.vue";
 import { useBotCatalog } from "../composables/useBotCatalog";
 import { useBotFilters } from "../composables/useBotFilters";
 import { useLocale } from "../composables/useLocale";
@@ -101,8 +102,8 @@ useSeoMeta({
               </div>
 
               <div class="mt-6 flex items-center gap-3">
-                <span class="grid h-12 w-12 place-items-center rounded-2xl text-lg font-bold" :class="categoryTheme[featuredBot.category].avatar">
-                  {{ featuredName.slice(0, 1) }}
+                <span class="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-surface-muted ring-1 ring-inset ring-black/5">
+                  <BotAvatar :seed="featuredBot.id" :name="featuredName" :size="48" />
                 </span>
                 <div class="min-w-0">
                   <h2 class="display-title truncate text-2xl font-semibold">{{ featuredName }}</h2>

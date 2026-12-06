@@ -4,6 +4,7 @@ import { computed } from "vue";
 import type { Bot } from "../types/bot";
 import { categoryTheme } from "../utils/categoryTheme";
 import { useLocale } from "../composables/useLocale";
+import BotAvatar from "./BotAvatar.vue";
 
 const props = defineProps<{
   bot: Bot;
@@ -21,8 +22,8 @@ const displayCategory = computed(() => locale.value === "en" ? props.bot.categor
     class="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-border/80 bg-surface/90 p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-float sm:p-6"
   >
     <span class="flex items-start justify-between gap-4">
-      <span class="grid h-12 w-12 place-items-center rounded-2xl text-lg font-bold ring-1 ring-inset ring-black/5" :class="categoryTheme[bot.category].avatar">
-        {{ displayName.slice(0, 1) }}
+      <span class="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-surface-muted ring-1 ring-inset ring-black/5">
+        <BotAvatar :seed="bot.id" :name="displayName" :size="48" />
       </span>
       <span class="grid h-9 w-9 place-items-center rounded-full border border-border text-muted transition-all group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
         <ArrowUpRight class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />

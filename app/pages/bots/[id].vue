@@ -7,6 +7,7 @@ import { categoryTheme } from "../../utils/categoryTheme";
 import CopyButton from "../../components/CopyButton.vue";
 import ThemeToggle from "../../components/ThemeToggle.vue";
 import LanguageToggle from "../../components/LanguageToggle.vue";
+import BotAvatar from "../../components/BotAvatar.vue";
 
 const route = useRoute();
 const { locale, t } = useLocale();
@@ -48,8 +49,8 @@ useSeoMeta({
         <aside class="space-y-4 lg:sticky lg:top-24">
           <section class="surface-card p-6 shadow-card sm:p-7">
             <div class="flex items-start justify-between gap-4">
-              <span class="grid h-14 w-14 place-items-center rounded-2xl text-xl font-bold ring-1 ring-inset ring-black/5" :class="categoryTheme[bot.category].avatar">
-                {{ displayName.slice(0, 1) }}
+              <span class="grid h-14 w-14 place-items-center overflow-hidden rounded-2xl bg-surface-muted ring-1 ring-inset ring-black/5">
+                <BotAvatar :seed="bot.id" :name="displayName" :size="56" />
               </span>
               <span class="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]" :class="categoryTheme[bot.category].badge">
                 {{ displayCategory }}

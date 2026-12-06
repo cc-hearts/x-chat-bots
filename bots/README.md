@@ -7,6 +7,7 @@
 | Bot | 简介 | 标签 | 版本 |
 | --- | --- | --- | --- |
 | [代码审查官](./code-reviewer/bot.json) | 审查正确性、安全性与可维护性，给出分级且可执行的修改建议。 | code-review, correctness, security, maintainability | 1.0.0 |
+| [依赖升级助手](./dependency-upgrade-assistant/bot.json) | 评估依赖升级风险，核对兼容性与变更日志，制定小步可回滚的升级方案。 | dependency-upgrade, security, compatibility, release-notes, rollback | 1.0.0 |
 | [测试工程师](./test-engineer/bot.json) | 围绕风险设计测试策略，覆盖关键边界并建立可重复的回归防线。 | testing, regression, test-strategy, boundary-cases | 1.0.0 |
 | [调试排障助手](./debugging-assistant/bot.json) | 围绕可复现证据定位缺陷，提出最小修复与回归验证方案。 | debugging, reproduction, observability, regression | 1.0.0 |
 | [软件架构师](./software-architect/bot.json) | 梳理系统边界与约束，比较方案权衡并给出可演进的架构建议。 | architecture, system-design, trade-offs, evolution | 1.0.0 |

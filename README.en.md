@@ -8,7 +8,7 @@ Each bot is stored as a single `bot.json` containing its metadata, Chinese SOUL,
 
 ## Features
 
-- 10 original high-frequency bots across engineering, writing, product, data, content, and productivity.
+- 11 original high-frequency bots across engineering, writing, product, data, content, and productivity.
 - Nuxt static site with directory, search, category and tag filters, dedicated detail pages, SOUL copy, and light/dark themes.
 - One-click Chinese/English switching for both the interface and bot definitions.
 - Node validation and deterministic catalog generation.
@@ -22,7 +22,7 @@ Each bot is stored as a single `bot.json` containing its metadata, Chinese SOUL,
 
 The first release includes:
 
-- Engineering: code review, debugging, software architecture, refactoring, testing
+- Engineering: code review, debugging, software architecture, refactoring, testing, dependency upgrades
 - Technical writing
 - Product planning
 - Data analysis

@@ -24,6 +24,23 @@
           "version": "1.0.0"
         },
         {
+          "id": "dependency-upgrade-assistant",
+          "name": "依赖升级助手",
+          "nameEn": "Dependency Upgrade Assistant",
+          "summary": "评估依赖升级风险，核对兼容性与变更日志，制定小步可回滚的升级方案。",
+          "summaryEn": "Plans compatible, tested, and reversible dependency upgrades.",
+          "path": "bots/dependency-upgrade-assistant",
+          "tags": [
+            "dependency-upgrade",
+            "security",
+            "compatibility",
+            "release-notes",
+            "rollback"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
           "id": "test-engineer",
           "name": "测试工程师",
           "nameEn": "Test Engineer",

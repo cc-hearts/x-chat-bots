@@ -25,8 +25,8 @@ const displayCategory = computed(() => locale.value === "en" ? props.bot.categor
       <span class="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-surface-muted ring-1 ring-inset ring-black/5">
         <BotAvatar :seed="bot.id" :name="displayName" :size="48" />
       </span>
-      <span class="grid h-9 w-9 place-items-center rounded-full border border-border text-muted transition-all group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
-        <ArrowUpRight class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+      <span class="grid h-9 w-9 place-items-center rounded-full border border-border text-muted transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+        <ArrowUpRight class="block h-4 w-4 leading-none" aria-hidden="true" />
       </span>
     </span>
 
@@ -41,7 +41,7 @@ const displayCategory = computed(() => locale.value === "en" ? props.bot.categor
     </h2>
     <p class="mt-3 line-clamp-3 text-sm leading-6 text-muted">{{ displaySummary }}</p>
 
-    <span class="mt-5 flex flex-wrap gap-1.5">
+    <span class="mb-6 mt-5 flex flex-wrap gap-1.5">
       <span
         v-for="tag in bot.tags.slice(0, 3)"
         :key="tag"

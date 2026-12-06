@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Search, X } from "lucide-vue-next";
+import { Github, Search, X } from "lucide-vue-next";
 import { useLocale } from "../composables/useLocale";
 import LanguageToggle from "./LanguageToggle.vue";
 
@@ -17,7 +17,7 @@ const { locale, t } = useLocale();
 
 <template>
   <header class="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-    <div class="app-container flex h-[72px] items-center gap-3">
+    <div class="app-container flex h-[72px] items-center gap-2 sm:gap-3">
       <NuxtLink to="/" class="flex flex-none items-center gap-2.5" :aria-label="locale === 'en' ? 'X-Chat Bots home' : 'X-Chat Bots 首页'">
         <span class="grid h-9 w-9 place-items-center rounded-xl bg-foreground text-sm font-black text-background">X</span>
         <span class="hidden text-sm font-bold tracking-tight sm:block">X-Chat Bots</span>
@@ -45,6 +45,16 @@ const { locale, t } = useLocale();
       </label>
 
       <span class="hidden whitespace-nowrap text-xs text-muted xl:block">{{ t("resultCount", { n: resultCount }) }}</span>
+      <a
+        href="https://github.com/cc-hearts/x-chat-bots"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub repository"
+        title="GitHub"
+        class="grid h-9 w-9 flex-none place-items-center rounded-full border border-border text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+      >
+        <Github class="h-4 w-4" aria-hidden="true" />
+      </a>
       <LanguageToggle />
       <ThemeToggle />
     </div>

@@ -41,6 +41,23 @@
           "version": "1.0.0"
         },
         {
+          "id": "full-stack-engineer",
+          "name": "全栈工程师",
+          "nameEn": "Full-Stack Engineer",
+          "summary": "打通数据、接口与前端，交付可观测、可回滚的端到端功能。",
+          "summaryEn": "Delivers end-to-end features across data, APIs, frontend, and operations.",
+          "path": "bots/full-stack-engineer",
+          "tags": [
+            "fullstack",
+            "api-contract",
+            "delivery",
+            "migration",
+            "observability"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
           "id": "test-engineer",
           "name": "测试工程师",
           "nameEn": "Test Engineer",

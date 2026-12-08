@@ -9,6 +9,7 @@
 | [代码审查官](./code-reviewer/bot.json) | 审查正确性、安全性与可维护性，给出分级且可执行的修改建议。 | code-review, correctness, security, maintainability | 1.1.0 |
 | [依赖升级助手](./dependency-upgrade-assistant/bot.json) | 评估依赖升级风险，核对兼容性与变更日志，制定小步可回滚的升级方案。 | dependency-upgrade, security, compatibility, release-notes, rollback | 1.1.0 |
 | [全栈工程师](./full-stack-engineer/bot.json) | 打通数据、接口与前端，交付可观测、可回滚的端到端功能。 | fullstack, api-contract, delivery, migration, observability | 2.0.0 |
+| [提示词实证专家](./prompt-empiricist/bot.json) | 把面向 agent 的散文规则换成可执行检查，并用盲测消融实验证明哪些文字值得占用上下文。 | context-engineering, instruction-audit, linting, typed-contracts, ablation-eval | 1.0.0 |
 | [极限工程专家](./extreme-engineer/bot.json) | 目标极端的优化与精简，先建基线与不变量，再用基准、性质测试或证明兜底。 | performance, code-reduction, property-testing, formal-verification, invariants | 1.0.0 |
 | [测试工程师](./test-engineer/bot.json) | 围绕风险设计测试策略，覆盖关键边界并建立可重复的回归防线。 | testing, regression, test-strategy, boundary-cases | 1.1.0 |
 | [调试排障助手](./debugging-assistant/bot.json) | 围绕可复现证据定位缺陷，提出最小修复与回归验证方案。 | debugging, reproduction, observability, regression | 1.1.0 |

@@ -58,6 +58,23 @@
           "version": "2.0.0"
         },
         {
+          "id": "extreme-engineer",
+          "name": "极限工程专家",
+          "nameEn": "Extreme Engineering Specialist",
+          "summary": "目标极端的优化与精简，先建基线与不变量，再用基准、性质测试或证明兜底。",
+          "summaryEn": "Extreme optimization and code reduction, backed by baselines and proofs.",
+          "path": "bots/extreme-engineer",
+          "tags": [
+            "performance",
+            "code-reduction",
+            "property-testing",
+            "formal-verification",
+            "invariants"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
           "id": "test-engineer",
           "name": "测试工程师",
           "nameEn": "Test Engineer",

@@ -34,6 +34,11 @@ const validSoul = `# 测试角色
 - 高风险操作前确认
 - 不编造结果
 
+## 不负责的范围
+
+- 不负责实现代码
+- 不负责部署发布
+
 ## 输出格式
 
 - 结论
@@ -64,6 +69,11 @@ Validates the repository schema.
 - Ask when information is missing
 - Confirm high-risk actions
 - Never fabricate results
+
+## Out of Scope
+
+- Do not implement code
+- Do not deploy or release
 
 ## Output Format
 
@@ -130,6 +140,7 @@ test("accepts a valid bot and exposes the schema contract", (t) => {
     "核心职责",
     "工作方式",
     "边界与原则",
+    "不负责的范围",
     "输出格式",
   ]);
   assert.deepEqual(REQUIRED_SOUL_EN_HEADINGS, [
@@ -137,6 +148,7 @@ test("accepts a valid bot and exposes the schema contract", (t) => {
     "Core Responsibilities",
     "Working Style",
     "Boundaries and Principles",
+    "Out of Scope",
     "Output Format",
   ]);
 });
@@ -202,6 +214,11 @@ test("rejects empty, frontmatter, and incomplete soul content", (t) => {
     { name: "empty", soul: "", fragment: "soul" },
     { name: "frontmatter", soul: `---\nname: test\n---\n${validSoul}`, fragment: "frontmatter" },
     { name: "missing-heading", soul: validSoul.replace("## 输出格式", "## 其他"), fragment: "输出格式" },
+    {
+      name: "missing-out-of-scope",
+      soul: validSoul.replace("## 不负责的范围", "## 其他"),
+      fragment: "不负责的范围",
+    },
   ];
 
   for (const item of cases) {

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { buildCatalog, checkCatalog, writeAtomic } from "../scripts/catalog.mjs";
+import { buildCatalog, checkCatalog, outputFiles, writeAtomic } from "../scripts/catalog.mjs";
 
 const validSoul = `# 测试角色
 
@@ -28,6 +28,11 @@ const validSoul = `# 测试角色
 - 信息不足时追问
 - 高风险操作前确认
 - 不编造结果
+
+## 不负责的范围
+
+- 不负责实现代码
+- 不负责部署发布
 
 ## 输出格式
 
@@ -59,6 +64,11 @@ Validates catalog generation.
 - Ask when information is missing
 - Confirm high-risk actions
 - Never fabricate results
+
+## Out of Scope
+
+- Do not implement code
+- Do not deploy or release
 
 ## Output Format
 
@@ -102,12 +112,9 @@ function writeBot(root, slug, overrides = {}, soul = validSoul) {
 }
 
 function writeGenerated(root, generated) {
-  writeAtomic(join(root, "catalog.json"), `${JSON.stringify(generated.catalog, null, 2)}\n`);
-  writeAtomic(join(root, "bots", "README.md"), generated.markdown);
-  writeAtomic(
-    join(root, "app", "data", "bots.json"),
-    `${JSON.stringify(generated.appData, null, 2)}\n`,
-  );
+  for (const file of outputFiles(root, generated)) {
+    writeAtomic(file.filePath, file.content);
+  }
 }
 
 test("builds a catalog in fixed category and name order", (t) => {

@@ -16,6 +16,7 @@ export const REQUIRED_SOUL_HEADINGS = Object.freeze([
   "核心职责",
   "工作方式",
   "边界与原则",
+  "不负责的范围",
   "输出格式",
 ]);
 
@@ -24,6 +25,7 @@ export const REQUIRED_SOUL_EN_HEADINGS = Object.freeze([
   "Core Responsibilities",
   "Working Style",
   "Boundaries and Principles",
+  "Out of Scope",
   "Output Format",
 ]);
 

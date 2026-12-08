@@ -111,11 +111,53 @@ export function buildCatalog(rootDir) {
     categories: appCategories,
   };
 
+  const sources = result.bots.map((bot) => ({
+    id: bot.metadata.id,
+    content: readFileSync(join(bot.dirPath, "bot.json"), "utf8"),
+  }));
+
   return {
     catalog,
     markdown: renderMarkdown(catalog),
     appData,
+    sources,
   };
+}
+
+export function outputFiles(rootDir, generated) {
+  const catalogContent = `${JSON.stringify(generated.catalog, null, 2)}\n`;
+  const files = [
+    {
+      path: "catalog.json",
+      filePath: join(rootDir, "catalog.json"),
+      content: catalogContent,
+    },
+    {
+      path: "bots/README.md",
+      filePath: join(rootDir, "bots", "README.md"),
+      content: generated.markdown,
+    },
+    {
+      path: "app/data/bots.json",
+      filePath: join(rootDir, "app", "data", "bots.json"),
+      content: `${JSON.stringify(generated.appData, null, 2)}\n`,
+    },
+    {
+      path: "app/public/catalog.json",
+      filePath: join(rootDir, "app", "public", "catalog.json"),
+      content: catalogContent,
+    },
+  ];
+
+  for (const source of generated.sources) {
+    files.push({
+      path: `app/public/bots/${source.id}/bot.json`,
+      filePath: join(rootDir, "app", "public", "bots", source.id, "bot.json"),
+      content: source.content,
+    });
+  }
+
+  return files;
 }
 
 export function writeAtomic(filePath, content) {
@@ -133,25 +175,8 @@ export function writeAtomic(filePath, content) {
 
 export function checkCatalog(rootDir) {
   const generated = buildCatalog(rootDir);
-  const files = [
-    {
-      path: "catalog.json",
-      filePath: join(rootDir, "catalog.json"),
-      content: `${JSON.stringify(generated.catalog, null, 2)}\n`,
-    },
-    {
-      path: "bots/README.md",
-      filePath: join(rootDir, "bots", "README.md"),
-      content: generated.markdown,
-    },
-    {
-      path: "app/data/bots.json",
-      filePath: join(rootDir, "app", "data", "bots.json"),
-      content: `${JSON.stringify(generated.appData, null, 2)}\n`,
-    },
-  ];
 
-  return files
+  return outputFiles(rootDir, generated)
     .filter((file) => !existsSync(file.filePath) || readFileSync(file.filePath, "utf8") !== file.content)
     .map((file) => ({ path: file.path }));
 }
@@ -176,12 +201,9 @@ function main() {
     }
 
     const generated = buildCatalog(rootDir);
-    writeAtomic(join(rootDir, "catalog.json"), `${JSON.stringify(generated.catalog, null, 2)}\n`);
-    writeAtomic(join(rootDir, "bots", "README.md"), generated.markdown);
-    writeAtomic(
-      join(rootDir, "app", "data", "bots.json"),
-      `${JSON.stringify(generated.appData, null, 2)}\n`,
-    );
+    for (const file of outputFiles(rootDir, generated)) {
+      writeAtomic(file.filePath, file.content);
+    }
     console.log(`已生成目录：${generated.catalog.categories.length} 个分类。`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

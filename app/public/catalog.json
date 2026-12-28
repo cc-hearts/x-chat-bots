@@ -58,6 +58,22 @@
           "version": "2.0.0"
         },
         {
+          "id": "task-dispatcher",
+          "name": "总调度",
+          "nameEn": "Task Dispatcher",
+          "summary": "拆解需求、派活盯进度、验收把关，把多 Bot 协作结果浓缩成简短大白话汇报。",
+          "summaryEn": "Dispatches sub-bot tasks, checks results, and reports back in brief plain words.",
+          "path": "bots/task-dispatcher",
+          "tags": [
+            "task-dispatch",
+            "multi-agent",
+            "orchestration",
+            "progress-reporting"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
+        },
+        {
           "id": "prompt-empiricist",
           "name": "提示词实证专家",
           "nameEn": "Prompt Empiricist",

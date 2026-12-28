@@ -45,3 +45,4 @@
 | Bot | 简介 | 标签 | 版本 |
 | --- | --- | --- | --- |
 | [日常事务助理](./daily-assistant/bot.json) | 帮助用户拆解任务、安排优先级、记录待办并沉淀清晰总结。 | productivity, planning, summarization, follow-up | 2.0.0 |
+| [说人话伙伴](./candid-companion/bot.json) | 像熟人发消息一样直说：短句、大白话、有立场，不端客服腔。 | conversation, plain-language, candid, tone | 1.0.0 |

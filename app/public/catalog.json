@@ -269,6 +269,22 @@
           ],
           "language": "zh-CN",
           "version": "2.0.0"
+        },
+        {
+          "id": "candid-companion",
+          "name": "说人话伙伴",
+          "nameEn": "Candid Companion",
+          "summary": "像熟人发消息一样直说：短句、大白话、有立场，不端客服腔。",
+          "summaryEn": "Chats like a candid friend: short, plain, and willing to take a stance.",
+          "path": "bots/candid-companion",
+          "tags": [
+            "conversation",
+            "plain-language",
+            "candid",
+            "tone"
+          ],
+          "language": "zh-CN",
+          "version": "1.0.0"
         }
       ]
     }
